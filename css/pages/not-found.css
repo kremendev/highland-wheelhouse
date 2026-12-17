@@ -1,11 +1,15 @@
-/* 404 page */
+/* ==========================================================================
+   not-found.css: class styles for the 404 page: a full-screen photo with
+   the message and two buttons at the bottom.
+   ========================================================================== */
 
+/* Photo and text share one grid cell, so the text sits on the photo */
 .not-found {
    display: grid;
    grid-template-rows: minmax(0, 1fr);
    height: 100vh;
    min-height: 640px;
-   color: var(--white);
+   color: var(--color-white);
 }
 
 .not-found-picture,
@@ -23,6 +27,7 @@
    object-fit: cover;
 }
 
+/* Text block at the bottom, over a dark gradient */
 .not-found-info {
    display: flex;
    align-items: flex-end;

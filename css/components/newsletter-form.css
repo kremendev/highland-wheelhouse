@@ -1,0 +1,79 @@
+/* ==========================================================================
+   newsletter-form.css: the newsletter sign-up in the footer. It is its own
+   form (not a checkbox in the contact form) and posts to Mailchimp.
+   Shared input, error and checkbox styles are in form-controls.css.
+   ========================================================================== */
+
+/* Row under the footer links, with a thin line above it */
+.footer-newsletter {
+   align-items: start;
+   margin-top: 72px;
+   padding-top: 48px;
+   border-top: 1px solid rgb(255 255 255 / 0.15);
+}
+
+/* Left: heading and short text */
+.footer-newsletter-text {
+   grid-column: 1 / 6;
+}
+
+.footer-newsletter-text h2 {
+   font-weight: 600;
+   font-size: 28px;
+   line-height: 34px;
+   letter-spacing: -0.5px;
+}
+
+.footer-newsletter-text p {
+   margin-top: 8px;
+   font-size: 15px;
+   line-height: 22px;
+   color: var(--color-soft-on-dark);
+}
+
+/* Right: the form itself */
+.newsletter-form {
+   grid-column: 7 / 13;
+   display: flex;
+   flex-direction: column;
+   gap: 12px;
+   font-size: 15px;
+   line-height: 22px;
+}
+
+/* Email field and button side by side */
+.newsletter-row {
+   display: flex;
+   gap: 12px;
+}
+
+.newsletter-row .form-input {
+   flex: 1;
+   min-width: 0;
+   color: var(--color-near-black);
+}
+
+/* Consent text is softer, the privacy link stays white and underlined */
+.newsletter-form .form-checkbox {
+   color: var(--color-soft-on-dark);
+}
+
+.newsletter-form .form-checkbox a {
+   text-decoration: underline;
+   text-underline-offset: 4px;
+   color: var(--color-white);
+}
+
+/* Error colour that stays readable on the dark green footer */
+.newsletter-form .form-error {
+   color: #ffb4ab;
+}
+
+.newsletter-form .form-input.invalid {
+   border-color: #ffb4ab;
+}
+
+/* Message after sending, or when the form is not connected yet */
+.newsletter-status:empty {
+   display: none;
+}

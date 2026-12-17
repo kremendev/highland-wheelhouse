@@ -1,20 +1,70 @@
-/* Design tokens: colours, fonts, type sizes, spacing. */
+/* ==========================================================================
+   tokens.css: design tokens (colours, fonts, shape, layout) and the web
+   fonts. Change a value here and it changes everywhere it is used.
+   ========================================================================== */
+
+/* ---------- Web fonts: self-hosted, "swap" shows text straight away ---------- */
+
+@font-face {
+   font-family: 'Poppins';
+   src: url('../assets/fonts/poppins-500.woff2') format('woff2');
+   font-weight: 500;
+   font-style: normal;
+   font-display: swap;
+}
+
+@font-face {
+   font-family: 'Poppins';
+   src: url('../assets/fonts/poppins-600.woff2') format('woff2');
+   font-weight: 600;
+   font-style: normal;
+   font-display: swap;
+}
+
+@font-face {
+   font-family: 'Poppins';
+   src: url('../assets/fonts/poppins-700.woff2') format('woff2');
+   font-weight: 700;
+   font-style: normal;
+   font-display: swap;
+}
+
+@font-face {
+   font-family: 'Open Sauce Sans';
+   src: url('../assets/fonts/open-sauce-sans-400.woff') format('woff');
+   font-weight: 400;
+   font-style: normal;
+   font-display: swap;
+}
+
+@font-face {
+   font-family: 'Open Sauce Sans';
+   src: url('../assets/fonts/open-sauce-sans-600.woff2') format('woff2');
+   font-weight: 600;
+   font-style: normal;
+   font-display: swap;
+}
+
+/* ---------- Custom properties ---------- */
 
 :root {
-   /* Colours */
+   /* Colours: brand and interface */
    --color-orange: #d98326;
    --color-orange-hover: #c27820;
+   --color-green: #2e574b;
    --color-deep-green: #18261f;
-   --color-raised-deep: #1f3129;
+   --color-deep-green-raised: #1f3129;
    --color-soft-on-dark: #b4c0ba;
    --color-near-black: #1f1f1f;
-   --grade-green: #3fa35a;
-   --grade-blue: #4b8fd9;
-   --grade-red: #e0574e;
-   --bento-background: #2e574b;
+   --color-text-muted: rgb(31 31 31 / 0.75);
    --color-cream: #f6f3ef;
-   --white: #ffffff;
-   --black: #000000;
+   --color-white: #ffffff;
+   --color-black: #000000;
+
+   /* Colours: trail grades */
+   --color-grade-green: #3fa35a;
+   --color-grade-blue: #4b8fd9;
+   --color-grade-red: #e0574e;
 
    /* Fonts */
    --font-heading: 'Poppins', system-ui, sans-serif;

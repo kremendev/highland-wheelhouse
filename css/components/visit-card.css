@@ -1,4 +1,8 @@
-/* Visit card */
+/* ==========================================================================
+   visit-card.css: the "Visit the shop" card: open/closed badge, address,
+   opening hours, phone, email and two buttons. The badge and today's row
+   are updated by js/open-time/open-time.js.
+   ========================================================================== */
 
 .visit-card {
    display: flex;
@@ -21,6 +25,8 @@
    font-size: 28px;
 }
 
+/* ---------- Open / closed badge ---------- */
+
 .open-now {
    padding: 4px 12px;
    border-radius: 999px;
@@ -32,14 +38,16 @@
 
 .open-now.closed {
    background-color: rgb(31 31 31 / 0.08);
-   color: rgb(31 31 31 / 0.75);
+   color: var(--color-text-muted);
 }
+
+/* ---------- Opening hours (today's row is bold) ---------- */
 
 .open-times {
    width: 100%;
    padding: 12px 20px;
    border-radius: var(--radius);
-   background-color: var(--white);
+   background-color: var(--color-white);
 }
 
 .open-times td {
@@ -53,6 +61,8 @@
 .today {
    font-weight: 600;
 }
+
+/* ---------- Phone and email ---------- */
 
 .visit-contacts {
    display: flex;

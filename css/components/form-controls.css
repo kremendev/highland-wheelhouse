@@ -1,0 +1,44 @@
+/* ==========================================================================
+   form-controls.css: styles shared by the contact form and the newsletter
+   form: pill inputs, error messages and checkbox rows.
+   ========================================================================== */
+
+/* Text input: white pill with a thin border */
+.form-input {
+   height: 56px;
+   padding: 0 24px;
+   border: 1px solid rgb(31 31 31 / 0.3);
+   border-radius: 999px;
+   background-color: var(--color-white);
+}
+
+/* Field that failed validation (class set by JavaScript) */
+.form-input.invalid {
+   border-color: #b3261e;
+}
+
+/* Error message under a field; hidden while it is empty */
+.form-error {
+   font-size: 13px;
+   color: #b3261e;
+}
+
+.form-error:empty {
+   display: none;
+}
+
+/* Checkbox with its label text to the right */
+.form-checkbox {
+   display: flex;
+   flex-direction: row;
+   align-items: flex-start;
+   gap: 12px;
+}
+
+.form-checkbox input {
+   flex: none;
+   width: 18px;
+   height: 18px;
+   margin: 2px 0 0;
+   accent-color: var(--color-green);
+}

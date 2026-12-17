@@ -1,16 +1,38 @@
-/* For pages */
+/* ==========================================================================
+   main.css: the shared stylesheet for every page (index, 404, privacy).
 
-@import url('tokens.css');
+   The imports follow the college checklist order:
+     1. base.css    * { box-sizing } first, then structural elements,
+                    text elements and links (element selectors only)
+     2. tokens.css  custom properties (colours, fonts, sizes) and @font-face
+     3. class styles: layout, then one file per component
+   Page styles (css/pages/*.css) are linked after this file, and all media
+   queries (css/media.css) are linked last in each page's <head>.
+
+   Naming rules
+   - Classes: lowercase kebab-case, starting with the component name
+     (.offer-card, .offer-card-photo, .hire-price ...).
+   - State classes set by JavaScript are single words: .active, .today,
+     .closed, .invalid.
+   - Custom properties for colours start with --color-.
+   ========================================================================== */
+
+/* 1. Box sizing and element selectors */
 @import url('base.css');
-@import url('layout.css');
 
+/* 2. Design tokens and web fonts */
+@import url('tokens.css');
+
+/* 3. Class styles: layout first, then components */
+@import url('layout.css');
 @import url('components/button.css');
-@import url('components/offer-card.css');
+@import url('components/form-controls.css');
 @import url('components/site-header.css');
 @import url('components/site-footer.css');
+@import url('components/newsletter-form.css');
+@import url('components/offer-card.css');
 @import url('components/trail-list.css');
-@import url('components/hire-bike-form.css');
+@import url('components/hire-form.css');
 @import url('components/price-list.css');
 @import url('components/visit-card.css');
 @import url('components/contact-modal.css');
-@import url('components/media.css');

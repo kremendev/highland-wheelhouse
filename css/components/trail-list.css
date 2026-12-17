@@ -1,4 +1,7 @@
-/* Trail list: accordion of graded trails (details/summary per row). */
+/* ==========================================================================
+   trail-list.css: accordion of graded trails, one <details>/<summary> per
+   row. The rows are built by js/trails/trails-render.js.
+   ========================================================================== */
 
 .trail-list {
    display: flex;
@@ -8,9 +11,11 @@
    list-style: none;
 }
 
+/* ---------- One trail row (closed, hover, open) ---------- */
+
 .trail {
    padding: 18px 24px;
-   border-radius: 20px;
+   border-radius: var(--radius);
    background: rgb(255 255 255 / 0.06);
    color: var(--color-soft-on-dark);
    transition: background-color 0.2s ease;
@@ -23,10 +28,10 @@
 .trail[open] {
    padding: 24px;
    background: rgb(180 192 186 / 0.18);
-   color: var(--white);
+   color: var(--color-white);
 }
 
-/* Row header */
+/* ---------- Row header: grade dot, name, difficulty ---------- */
 
 .trail-head {
    display: flex;
@@ -36,6 +41,7 @@
    cursor: pointer;
 }
 
+/* Hide the default triangle in Safari */
 .trail-head::-webkit-details-marker {
    display: none;
 }
@@ -47,6 +53,7 @@
    border-radius: 50%;
 }
 
+/* Trails without a grade colour get an outline dot */
 .trail-dot--outline {
    border: 1.5px solid currentColor;
 }
@@ -74,22 +81,7 @@
    font-weight: 600;
 }
 
-.trail-link {
-   align-self: flex-start;
-   margin-top: 4px;
-   font-family: var(--font-heading);
-   font-weight: 700;
-   font-size: 15px;
-   text-decoration: underline;
-   text-underline-offset: 4px;
-   color: var(--white);
-}
-
-.trail-link:hover {
-   text-decoration-color: var(--color-orange);
-   text-decoration-thickness: 2px;
-}
-/* Expanded content */
+/* ---------- Content shown when a row is open ---------- */
 
 .trail-body {
    display: flex;
@@ -103,6 +95,15 @@
    line-height: 24px;
 }
 
-.trail-body .bike-type {
-   color: inherit;
+/* "Hire bike: ..." line */
+.trail-bike {
+   font-size: 15px;
+   line-height: 22px;
+}
+
+/* Link style itself comes from .text-link in button.css */
+.trail-link {
+   align-self: flex-start;
+   margin-top: 4px;
+   color: var(--color-white);
 }

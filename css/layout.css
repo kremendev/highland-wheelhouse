@@ -1,5 +1,9 @@
-/* Page layout: container, section spacing and grid. */
+/* ==========================================================================
+   layout.css: the page container, section spacing, the 12-column grid and
+   one utility class.
+   ========================================================================== */
 
+/* Centred content column with a margin on each side */
 .container {
    width: 100%;
    max-width: calc(var(--content-max) + var(--page-margin) * 2);
@@ -7,12 +11,27 @@
    padding-inline: var(--page-margin);
 }
 
+/* Space above and below a full-width section */
 .section {
    padding-block: 128px;
 }
 
+/* 12-column grid used by section headers and two-column layouts */
 .grid {
    display: grid;
    grid-template-columns: repeat(12, minmax(0, 1fr));
    column-gap: 24px;
+}
+
+/* Hidden on screen but still in the page (used for the newsletter bot trap) */
+.visually-hidden {
+   position: absolute;
+   width: 1px;
+   height: 1px;
+   margin: -1px;
+   padding: 0;
+   overflow: hidden;
+   clip: rect(0 0 0 0);
+   white-space: nowrap;
+   border: 0;
 }

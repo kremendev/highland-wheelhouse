@@ -1,0 +1,219 @@
+/* ==========================================================================
+   media.css: every media query for every page, linked LAST in each page's
+   <head> so it can override the class styles above it.
+   Grouped by breakpoint from widest to narrowest; inside each group the
+   element rules come first, then the class rules in page order.
+   ========================================================================== */
+
+/* ---------- Up to 1360px: the big footer email scales with the screen ---------- */
+
+@media (max-width: 1360px) {
+   .footer-email a {
+      font-size: 6.5vw;
+      line-height: 1.1;
+   }
+}
+
+/* ---------- Up to 1024px: tablets ---------- */
+
+@media (max-width: 1024px) {
+   /* Structural elements */
+   header nav ul {
+      gap: 20px;
+   }
+
+   /* Bento: two columns; the hire and kit tiles take the full width */
+   .bento {
+      grid-template-columns: 1fr 1fr;
+   }
+
+   .bento > * {
+      grid-column: auto;
+      grid-row: auto;
+   }
+
+   .bento-hire,
+   .bento-kit {
+      grid-column: 1 / -1;
+   }
+}
+
+/* ---------- Up to 768px: phones ---------- */
+
+@media (max-width: 768px) {
+   /* Structural elements */
+   :root {
+      --page-margin: 20px;
+   }
+
+   header {
+      height: auto;
+      padding-block: 16px;
+   }
+
+   header nav {
+      order: 3;
+      width: 100%;
+   }
+
+   header nav ul {
+      flex-wrap: wrap;
+      justify-content: flex-start;
+      gap: 8px 20px;
+      white-space: nowrap;
+   }
+
+   /* Text elements */
+   h2 {
+      font-size: 32px;
+      line-height: 36px;
+      letter-spacing: -0.8px;
+   }
+
+   /* Layout: sections get less padding and grids become one column */
+   .section {
+      padding-block: 80px;
+   }
+
+   .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+   }
+
+   /* Header: the links move to their own row under the logo */
+   .header-inner {
+      flex-wrap: wrap;
+      row-gap: 12px;
+   }
+
+   /* Hero */
+   .hero {
+      height: 720px;
+   }
+
+   .hero-title {
+      font-size: 44px;
+      line-height: 44px;
+      letter-spacing: -1.3px;
+   }
+
+   .hero-text {
+      font-size: 17px;
+      line-height: 26px;
+   }
+
+   .hero-actions,
+   .hero-strip {
+      flex-wrap: wrap;
+   }
+
+   .hero-strip {
+      gap: 8px 24px;
+   }
+
+   /* Section headers stretch to full width */
+   .content-header,
+   .prices-header,
+   .trails-section .container {
+      align-items: stretch;
+   }
+
+   /* Bento: one column (must come after .grid above) */
+   .bento {
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-auto-rows: 260px;
+      gap: 12px;
+   }
+
+   .bento-kit {
+      grid-row: span 2;
+   }
+
+   /* Offers */
+   .month-offer-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+   }
+
+   .offer-row .offer-card {
+      flex-basis: 290px;
+   }
+
+   /* Trails */
+   .trail-rider-picture {
+      aspect-ratio: 4 / 3;
+   }
+
+   /* Hire form */
+   .hire-form-container {
+      padding: 24px;
+   }
+
+   /* Visit: photo on top, card overlapping its bottom edge */
+   .visit-section {
+      grid-template-rows: auto;
+      height: auto;
+   }
+
+   .visit-picture,
+   .visit-info {
+      grid-area: auto;
+   }
+
+   .visit-picture {
+      height: 360px;
+   }
+
+   .visit-info .container {
+      margin-top: -80px;
+      padding-top: 0;
+   }
+
+   .visit-card {
+      width: 100%;
+      padding: 24px;
+   }
+
+   .open-now,
+   .open-times td + td {
+      white-space: nowrap;
+   }
+
+   /* Footer */
+   .footer-email {
+      margin-top: 64px;
+   }
+
+   .footer-email a {
+      letter-spacing: -0.8px;
+   }
+
+   .footer-bottom {
+      flex-direction: column;
+      gap: 8px;
+   }
+
+   /* Newsletter: field and button stack */
+   .newsletter-row {
+      flex-direction: column;
+   }
+
+   /* Contact dialog */
+   .contact-modal {
+      padding: 24px;
+   }
+
+   /* Privacy page */
+   .legal-hero {
+      padding: 150px 0 40px;
+   }
+
+   .legal-hero h1 {
+      font-size: 40px;
+      line-height: 44px;
+      letter-spacing: -1px;
+   }
+}

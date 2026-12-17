@@ -1,63 +1,60 @@
-/* Button: main (orange), second (outline), on a photo, and round slide arrows. All states. */
+/* ==========================================================================
+   button.css: pill buttons (main = orange, second = green outline,
+   on a photo = white outline), round slide arrows and the bold
+   underlined text link.
+   ========================================================================== */
 
-.button-main {
+/* ---------- Pill buttons: shared shape and type ---------- */
+
+.button-main,
+.button-second,
+.button-on-photo {
    display: inline-flex;
    align-items: center;
    justify-content: center;
    height: 56px;
    padding: 0 32px;
-   border: none;
    border-radius: 999px;
-
-   background: var(--color-orange);
-   color: var(--color-near-black);
    font-family: var(--font-heading);
    font-weight: 600;
    font-size: 15px;
+}
+
+/* Main action: orange with dark text */
+.button-main {
+   border: none;
+   background: var(--color-orange);
+   color: var(--color-near-black);
 }
 
 .button-main:hover {
    background: var(--color-orange-hover);
 }
 
+/* Second action: green outline that fills on hover */
 .button-second {
-   display: inline-flex;
-   align-items: center;
-   justify-content: center;
-   height: 56px;
-   padding: 0 32px;
-   border: 2px solid var(--bento-background);
-   border-radius: 999px;
-
-   color: var(--bento-background);
-   font-family: var(--font-heading);
-   font-weight: 600;
-   font-size: 15px;
+   border: 2px solid var(--color-green);
+   color: var(--color-green);
 }
 
 .button-second:hover {
-   background: var(--bento-background);
-   color: var(--white);
+   background: var(--color-green);
+   color: var(--color-white);
 }
 
+/* On a photo: smaller, with a white outline */
 .button-on-photo {
-   display: inline-flex;
-   align-items: center;
-   justify-content: center;
    height: 44px;
    padding: 0 22px;
-   border: 2px solid #fff;
-   border-radius: 999px;
-
-   color: #fff;
-   font-family: var(--font-heading);
-   font-weight: 600;
-   font-size: 15px;
+   border: 2px solid var(--color-white);
+   color: var(--color-white);
 }
 
 .button-on-photo:hover {
    background: rgb(255 255 255 / 0.15);
 }
+
+/* ---------- Round arrow buttons (offers row, dialog close) ---------- */
 
 .slide-arrow {
    display: inline-flex;
@@ -68,8 +65,7 @@
    padding: 0;
    border: 1.5px solid rgb(31 31 31 / 0.45);
    border-radius: 50%;
-
-   background: var(--white);
+   background: var(--color-white);
    color: var(--color-near-black);
    transition:
       background-color 0.2s,
@@ -86,10 +82,11 @@
    border-color: var(--color-near-black);
 }
 
+/* "Next" is the filled green one */
 .slide-arrow-next {
-   border-color: var(--bento-background);
-   background: var(--bento-background);
-   color: var(--white);
+   border-color: var(--color-green);
+   background: var(--color-green);
+   color: var(--color-white);
 }
 
 .slide-arrow-next:hover {
@@ -97,8 +94,24 @@
    background: var(--color-deep-green);
 }
 
+/* Disabled at the start or end of the row */
 .slide-arrow:disabled {
    opacity: 0.35;
    cursor: default;
    pointer-events: none;
+}
+
+/* ---------- Text link: bold and underlined, orange underline on hover ---------- */
+
+.text-link {
+   font-family: var(--font-heading);
+   font-weight: 700;
+   font-size: 15px;
+   text-decoration: underline;
+   text-underline-offset: 4px;
+}
+
+.text-link:hover {
+   text-decoration-color: var(--color-orange);
+   text-decoration-thickness: 2px;
 }

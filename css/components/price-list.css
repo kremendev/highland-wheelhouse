@@ -1,5 +1,10 @@
+/* ==========================================================================
+   price-list.css: hire prices, servicing prices and "Every service
+   includes", to the right of the hire form.
+   ========================================================================== */
+
 .price-list {
-   grid-column: 7/13;
+   grid-column: 7 / 13;
 }
 
 .price-list table {
@@ -12,66 +17,70 @@
    font-size: 28px;
 }
 
-.hire-bikes-table td,
-.servicing-table td {
+/* ---------- Price tables (hire and servicing share these rules) ---------- */
+
+.price-table td {
    padding: 16px 0;
    font-size: 18px;
 }
 
-/* prices */
-.hire-bikes-table td + td,
-.servicing-table td + td {
+/* Price columns: right-aligned, bold */
+.price-table td + td {
    width: 104px;
    text-align: right;
    font-family: var(--font-heading);
    font-weight: 600;
 }
 
-/* title row */
-.hire-bikes-table tr:first-child td,
-.servicing-table tr:first-child td {
+/* Title row */
+.price-table tr:first-child td {
    padding: 0 0 12px;
 }
 
-.hire-bikes-table tr:first-child td + td {
+/* Column labels in the title row ("4 hours", "Full day") */
+.price-table tr:first-child td + td {
    font-family: var(--font-body);
    font-weight: 400;
    font-size: 15px;
-   color: rgb(31 31 31 / 0.7);
+   color: var(--color-text-muted);
 }
 
-.bike-hire-container p {
+/* ---------- Groups ---------- */
+
+/* Note under the hire table */
+.price-hire p {
    margin-top: 12px;
    font-size: 15px;
-   color: rgb(31 31 31 / 0.7);
+   color: var(--color-text-muted);
 }
 
-.servicing-list {
+/* Servicing is a link target from the menu, so leave room above it */
+.price-servicing {
    margin-top: 56px;
    scroll-margin-top: 40px;
 }
 
-/* every service includes */
+/* ---------- Every service includes ---------- */
 
-.includes-list {
+.price-includes {
    margin-top: 20px;
    padding: 24px 28px;
    border-radius: var(--radius);
-   background-color: var(--white);
+   background-color: var(--color-white);
 }
 
-.includes-table th {
+.price-includes-table th {
    padding-bottom: 12px;
    text-align: left;
    font-family: var(--font-heading);
    font-weight: 600;
 }
 
-.includes-table td {
+.price-includes-table td {
    padding: 4px 0;
 }
 
-.includes-table td::before {
+.price-includes-table td::before {
    content: '✓ ';
-   color: var(--grade-green);
+   color: var(--color-grade-green);
 }

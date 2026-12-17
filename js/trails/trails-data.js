@@ -1,8 +1,14 @@
+/* ==========================================================================
+   trails-data.js: the graded trails shown in "Trails for every ride".
+   color: a CSS colour token for the grade dot; trails without one get an
+   outline dot. open: true opens that row when the page loads.
+   ========================================================================== */
+
 const trails = [
    {
       id: 1,
       name: 'Green',
-      color: 'var(--grade-green)',
+      color: 'var(--color-grade-green)',
       type: 'Easy',
       description:
          'Wide, smooth trails with gentle climbs and descents. Small rollers and berms add some fun, and any rocks or potholes are easy to ride around.',
@@ -14,7 +20,7 @@ const trails = [
    {
       id: 2,
       name: 'Blue',
-      color: 'var(--grade-blue)',
+      color: 'var(--color-grade-blue)',
       type: 'Moderate',
       description:
          'Moderate climbs and descents on a changing surface, with tree roots, small rock steps, berms and small jumps you can roll over at a steady speed.',
@@ -24,7 +30,7 @@ const trails = [
    {
       id: 3,
       name: 'Red',
-      color: 'var(--grade-red)',
+      color: 'var(--color-grade-red)',
       type: 'Difficult',
       description:
          'Steep climbs and technical descents with large rocks, roots, drop-offs, and bigger jumps and berms. The surface changes a lot, so expect to work for it.',

@@ -4,12 +4,19 @@
       <meta charset="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>Page not found | Highland Wheelhouse</title>
+      <meta
+         name="description"
+         content="This page doesn’t exist. Go back to Highland Wheelhouse for bike hire, sales, servicing and graded trails in Wilderness Forest, Scottish Highlands."
+      />
       <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
-      <!-- CSS -->
+
+      <!-- CSS: shared styles, page styles, then media queries last -->
       <link rel="stylesheet" href="css/main.css" />
       <link rel="stylesheet" href="css/pages/not-found.css" />
+      <link rel="stylesheet" href="css/media.css" />
    </head>
    <body>
+      <!-- ===== Header: same links as the home page, pointing back to it ===== -->
       <header class="header-on-photo">
          <div class="header-inner container">
             <div class="header-logo">
@@ -33,6 +40,7 @@
          </div>
       </header>
 
+      <!-- ===== Message on a full-screen photo, with two ways back ===== -->
       <main class="not-found">
          <picture class="not-found-picture">
             <img

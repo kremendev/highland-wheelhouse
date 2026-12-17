@@ -1,13 +1,30 @@
+/* ==========================================================================
+   contact-modal.js: opens and closes the "Contact us" dialog and checks
+   the form before it is accepted.
+   Any element with the class .open-contact opens the dialog.
+   Note: the form is not connected to a form service yet, so messages are
+   not sent anywhere (see the evaluation report, area 7).
+   ========================================================================== */
+
 const contactModal = document.querySelector('.contact-modal');
 const contactForm = document.querySelector('.contact-form');
 const closeButton = document.querySelector('.contact-close');
 const contactLinks = document.querySelectorAll('.open-contact');
 
+// Simple checks: something@something.something, and at least 10 digits or spaces
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const phonePattern = /^\+?[0-9 ]{10,}$/;
 
+/**
+ * Shows or clears the error message for one field.
+ * The message goes in the .form-error span inside the field's label.
+ * @param {HTMLInputElement|HTMLTextAreaElement} field
+ * @param {boolean} isValid - result of the check for this field
+ * @param {string} message - text to show when the check fails
+ * @returns {boolean} isValid, so the results can be combined
+ */
 function checkField(field, isValid, message) {
-   const error = field.parentElement.querySelector('.error');
+   const error = field.parentElement.querySelector('.form-error');
 
    if (isValid) {
       error.textContent = '';
@@ -20,6 +37,10 @@ function checkField(field, isValid, message) {
    return isValid;
 }
 
+/**
+ * Checks every field. Phone is optional, but must look valid if filled in.
+ * @returns {boolean} true when the whole form is valid
+ */
 function validateForm() {
    const name = contactForm.elements.name;
    const phone = contactForm.elements.phone;
@@ -50,8 +71,11 @@ function validateForm() {
    return nameOk && phoneOk && emailOk && messageOk;
 }
 
+/**
+ * Removes all error messages and red borders, so the dialog opens clean.
+ */
 function clearErrors() {
-   contactForm.querySelectorAll('.error').forEach((error) => {
+   contactForm.querySelectorAll('.form-error').forEach((error) => {
       error.textContent = '';
    });
    contactForm.querySelectorAll('.invalid').forEach((field) => {
@@ -60,6 +84,7 @@ function clearErrors() {
 }
 
 if (contactModal && contactForm && closeButton) {
+   // Every "Contact us" link or button opens the dialog instead of jumping
    contactLinks.forEach((link) => {
       link.addEventListener('click', (event) => {
          event.preventDefault();
@@ -72,6 +97,7 @@ if (contactModal && contactForm && closeButton) {
       contactModal.close();
    });
 
+   // method="dialog" closes the dialog on submit; stop that if a field fails
    contactForm.addEventListener('submit', (event) => {
       if (!validateForm()) {
          event.preventDefault();
@@ -83,6 +109,7 @@ if (contactModal && contactForm && closeButton) {
       contactForm.reset();
    });
 
+   // Links from other pages (index.html#contact) open the dialog on arrival
    if (location.hash === '#contact') {
       contactModal.showModal();
    }

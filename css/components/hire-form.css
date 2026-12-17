@@ -1,5 +1,10 @@
+/* ==========================================================================
+   hire-form.css: the "Plan your hire" card: pick a bike and a time, see
+   the price. Behaviour is in js/hire/hire-form.js.
+   ========================================================================== */
+
 .hire-form {
-   grid-column: 1/6;
+   grid-column: 1 / 6;
 }
 
 .hire-form-container {
@@ -8,7 +13,7 @@
    gap: 24px;
    padding: 40px;
    border-radius: var(--radius);
-   background-color: var(--white);
+   background-color: var(--color-white);
 }
 
 .hire-form-container h3 {
@@ -16,17 +21,17 @@
    font-size: 28px;
 }
 
-/* buttons */
+/* ---------- Option groups: bike and time ---------- */
 
-.choose-bike-form,
-.choose-time-form {
+.hire-choice-bike,
+.hire-choice-time {
    display: flex;
    flex-wrap: wrap;
    gap: 8px;
 }
 
-.choose-bike-form h4,
-.choose-time-form h4 {
+.hire-choice-bike h4,
+.hire-choice-time h4 {
    width: 100%;
    margin-bottom: 4px;
    font-family: var(--font-body);
@@ -34,22 +39,24 @@
    font-size: 15px;
 }
 
-.choose-bike-form button {
+/* Bike options: separate pill buttons */
+.hire-choice-bike button {
    height: 44px;
    padding: 0 18px;
    border: 1px solid rgb(31 31 31 / 0.3);
    border-radius: 999px;
-   background-color: var(--white);
+   background-color: var(--color-white);
    font-family: var(--font-heading);
    font-weight: 500;
    font-size: 15px;
 }
 
-.choose-bike-form button:hover {
-   border-color: var(--bento-background);
+.hire-choice-bike button:hover {
+   border-color: var(--color-green);
 }
 
-.time-buttons {
+/* Time options: two halves of one cream toggle */
+.hire-time-toggle {
    display: flex;
    width: 100%;
    padding: 4px;
@@ -57,7 +64,7 @@
    background-color: var(--color-cream);
 }
 
-.time-buttons button {
+.hire-time-toggle button {
    flex: 1;
    height: 44px;
    border: none;
@@ -68,41 +75,43 @@
    font-size: 15px;
 }
 
-.time-buttons button:not(.active):hover {
+.hire-time-toggle button:not(.active):hover {
    background-color: rgb(46 87 75 / 0.12);
 }
 
+/* Selected option (state class set by JavaScript) */
 .hire-form-container .active {
-   border-color: var(--bento-background);
-   background-color: var(--bento-background);
-   color: var(--white);
+   border-color: var(--color-green);
+   background-color: var(--color-green);
+   color: var(--color-white);
    font-weight: 600;
 }
 
-.choose-bike-form .active::before {
+.hire-choice-bike .active::before {
    content: '✓ ';
 }
 
-/* price */
+/* ---------- Price box ---------- */
 
-.chosen-bikeNtime {
+.hire-price {
    padding: 24px;
    border-radius: var(--radius);
    background-color: var(--color-cream);
 }
 
-.bikeNtime-container h4 {
+.hire-price h4 {
    font-family: var(--font-body);
    font-weight: 400;
    font-size: 15px;
-   color: rgb(31 31 31 / 0.7);
+   color: var(--color-text-muted);
 }
 
-.bikeNtime-container h2 {
+.hire-price h2 {
    margin: 4px 0 8px;
 }
 
+/* Note under the button about ID and deposit */
 .hire-form-container > p {
    font-size: 15px;
-   color: rgb(31 31 31 / 0.7);
+   color: var(--color-text-muted);
 }

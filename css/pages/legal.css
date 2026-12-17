@@ -1,0 +1,69 @@
+/* ==========================================================================
+   legal.css: class styles for text pages such as the privacy policy:
+   a deep green title band (the white header sits on it) and a readable
+   column of text.
+   ========================================================================== */
+
+/* Title band at the top of the page */
+.legal-hero {
+   padding: 160px 0 64px;
+   background-color: var(--color-deep-green);
+   color: var(--color-white);
+}
+
+.legal-hero h1 {
+   font-size: 56px;
+   line-height: 60px;
+   letter-spacing: -1.6px;
+}
+
+.legal-hero p {
+   margin-top: 16px;
+   font-size: 18px;
+   line-height: 28px;
+   color: var(--color-soft-on-dark);
+}
+
+/* Text column, about 75 characters wide */
+.legal-body {
+   max-width: 760px;
+   padding-block: 64px 96px;
+   color: var(--color-near-black);
+}
+
+.legal-body h2 {
+   margin-top: 48px;
+   font-weight: 600;
+   font-size: 28px;
+   line-height: 34px;
+   letter-spacing: -0.5px;
+}
+
+.legal-body p,
+.legal-body ul {
+   margin-top: 16px;
+   font-size: 17px;
+   line-height: 28px;
+}
+
+.legal-body ul {
+   padding-left: 24px;
+}
+
+.legal-body a {
+   text-decoration: underline;
+   text-underline-offset: 4px;
+   color: var(--color-green);
+}
+
+/* Short footer on text pages: only the bottom row, so no gap above it */
+.footer-bottom:first-child {
+   margin-top: 0;
+}
+
+/* Highlighted note, e.g. "draft: check before going live" */
+.legal-note {
+   padding: 16px 20px;
+   border-left: 4px solid var(--color-orange);
+   background-color: var(--color-cream);
+}

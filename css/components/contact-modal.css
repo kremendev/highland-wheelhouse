@@ -1,4 +1,8 @@
-/* Contact us modal */
+/* ==========================================================================
+   contact-modal.css: the "Contact us" dialog and its form. Shared input,
+   error and checkbox styles are in form-controls.css. Behaviour is in
+   js/contact/contact-modal.js.
+   ========================================================================== */
 
 .contact-modal {
    width: 560px;
@@ -8,6 +12,7 @@
    background-color: var(--color-cream);
 }
 
+/* Dark see-through layer behind the open dialog */
 .contact-modal::backdrop {
    background-color: rgb(10 16 13 / 0.6);
 }
@@ -18,12 +23,14 @@
    gap: 20px;
 }
 
+/* Title and close button in one row */
 .contact-header {
    display: flex;
    justify-content: space-between;
    align-items: center;
 }
 
+/* Each label holds its text, its field and its error message */
 .contact-form label {
    display: flex;
    flex-direction: column;
@@ -31,49 +38,10 @@
    font-size: 15px;
 }
 
-.contact-form input,
-.contact-form textarea {
-   height: 56px;
-   padding: 0 24px;
-   border: 1px solid rgb(31 31 31 / 0.3);
-   border-radius: 999px;
-   background-color: var(--white);
-}
-
+/* Message box: taller, with a card radius instead of a pill */
 .contact-form textarea {
    height: 120px;
    padding: 16px 24px;
    border-radius: var(--radius);
    resize: none;
-}
-
-/* errors */
-
-.contact-form .invalid {
-   border-color: #b3261e;
-}
-
-.contact-form .error {
-   font-size: 13px;
-   color: #b3261e;
-}
-
-.contact-form .error:empty {
-   display: none;
-}
-
-/* checkbox row */
-
-.contact-form .contact-checkbox {
-   flex-direction: row;
-   align-items: flex-start;
-   gap: 12px;
-}
-
-.contact-checkbox input {
-   flex: none;
-   width: 18px;
-   height: 18px;
-   margin: 2px 0 0;
-   accent-color: var(--bento-background);
 }

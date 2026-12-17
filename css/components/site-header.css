@@ -1,44 +1,27 @@
-/* Header: logo, links, buttons */
+/* ==========================================================================
+   site-header.css: header layout, the header that sits on top of the hero
+   photo, and the logo. Element rules for <header> and <nav> are in
+   base.css (structural elements).
+   ========================================================================== */
 
-header {
-   height: 96px;
-
-   display: flex;
-   align-items: center;
-}
-
+/* Logo, navigation and button spread across the row */
 .header-inner {
    display: flex;
    justify-content: space-between;
    align-items: center;
 }
 
+/* Header laid over the photo at the top of the page, in white */
 .header-on-photo {
    position: absolute;
    top: 0;
    left: 0;
    right: 0;
    z-index: 10;
-
-   color: #fff;
+   color: var(--color-white);
 }
 
 .header-logo img {
-   height: 44px;
    width: auto;
-}
-
-nav ul {
-   display: flex;
-   justify-content: space-between;
-   align-items: center;
-   gap: 36px;
-
-   list-style: none;
-   padding: 0;
-}
-
-nav a:hover {
-   text-decoration: underline;
-   text-underline-offset: 6px;
+   height: 44px;
 }

@@ -9,25 +9,28 @@
          content="Bike hire, sales and servicing at the trailhead in Wilderness Forest, Scottish Highlands. 100+ hire bikes from £18 and Green to Black graded trails at our door."
       />
       <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
-      <!-- CSS -->
+
+      <!-- CSS: shared styles, page styles, gallery library, then media queries last -->
       <link rel="stylesheet" href="css/main.css" />
       <link rel="stylesheet" href="css/pages/home.css" />
-      <link rel="stylesheet" href="css/pages/home-media.css" />
       <link rel="stylesheet" href="libs/lightbox3/lightbox3.css" />
+      <link rel="stylesheet" href="css/media.css" />
 
-      <!-- scripts -->
+      <!-- Scripts: data files first, then the code that uses them. All deferred, so they run in this order after the page is read. -->
       <script src="js/offer-cards/offer-cards-data.js" defer></script>
       <script src="js/trails/trails-data.js" defer></script>
-      <script src="js/offer-cards/offer-cards-function.js" defer></script>
+      <script src="js/offer-cards/offer-cards-render.js" defer></script>
       <script src="js/offer-cards/offer-cards-slider.js" defer></script>
-      <script src="js/trails/trails-table-function.js" defer></script>
+      <script src="js/trails/trails-render.js" defer></script>
       <script src="js/contact/contact-modal.js" defer></script>
       <script src="js/hire/hire-form.js" defer></script>
       <script src="js/open-time/open-time.js" defer></script>
+      <script src="js/newsletter/newsletter-form.js" defer></script>
       <script src="libs/lightbox3/lightbox3.min.js" defer></script>
       <script src="js/gallery/trails-gallery.js" defer></script>
    </head>
    <body>
+      <!-- ===== Header: logo, main navigation, contact button (sits on the hero photo) ===== -->
       <header class="header-on-photo">
          <div class="header-inner container">
             <div class="header-logo">
@@ -52,6 +55,7 @@
       </header>
 
       <main>
+         <!-- ===== Hero: full-width photo, title, main actions, today's hours and phone ===== -->
          <section class="hero">
             <picture class="hero-media">
                <source
@@ -85,11 +89,12 @@
                   </p>
                   <div class="hero-actions">
                      <a class="button-main" href="#hire">Hire a bike</a>
-                     <a class="hero-link" href="#offers">
+                     <a class="text-link" href="#offers">
                         See this month’s offers
                         <span aria-hidden="true">→</span>
                      </a>
                   </div>
+                  <!-- The first item is updated by js/open-time/open-time.js -->
                   <ul class="hero-strip">
                      <li>Open today 09:30 – 18:00</li>
                      <li>100+ hire bikes from £18</li>
@@ -101,6 +106,7 @@
             </div>
          </section>
 
+         <!-- ===== Intro and bento grid: one tile per service ===== -->
          <section class="content-section">
             <div class="container">
                <div class="content-header grid">
@@ -114,7 +120,8 @@
                </div>
                <div class="bento grid">
                   <!-- TODO SOURCE AND MEDIA FOR PICTURES -->
-                  <a class="bike-hire" href="#hire">
+                  <!-- Tile: bike hire (link to the prices section) -->
+                  <a class="bento-hire" href="#hire">
                      <div class="picture-container">
                         <picture>
                            <img
@@ -137,7 +144,9 @@
                         </p>
                      </div>
                   </a>
-                  <div class="servicing">
+
+                  <!-- Tile: servicing -->
+                  <div class="bento-servicing">
                      <div class="picture-container">
                         <picture>
                            <img
@@ -154,7 +163,9 @@
                         <p>Gears, brakes and wheels, done on site.</p>
                      </div>
                   </div>
-                  <div class="new-bikes">
+
+                  <!-- Tile: new bikes and brands -->
+                  <div class="bento-new-bikes">
                      <div class="picture-container">
                         <picture>
                            <img
@@ -171,10 +182,8 @@
                      </div>
                   </div>
 
-                  <a
-                     class="green-to-black-trails open-gallery"
-                     href="#trails-gallery"
-                  >
+                  <!-- Tile: trails (opens the photo gallery) -->
+                  <a class="bento-trails open-gallery" href="#trails-gallery">
                      <div class="picture-container">
                         <picture>
                            <img
@@ -197,7 +206,8 @@
                      </div>
                   </a>
 
-                  <div class="free-ride-area">
+                  <!-- Tile: free-ride area -->
+                  <div class="bento-free-ride">
                      <div class="picture-container">
                         <picture>
                            <img
@@ -214,8 +224,9 @@
                      </div>
                   </div>
 
-                  <div class="kit-clothing-advice">
-                     <div class="bento-item-info" style="bottom: 0; top: 28px">
+                  <!-- Tile: kit, clothing and advice (no photo) -->
+                  <div class="bento-kit">
+                     <div class="bento-item-info">
                         <h3>Kit, clothing and advice</h3>
                         <p>
                            Clothing and accessories from Gore Bike Wear, Endura,
@@ -224,11 +235,7 @@
                            and today’s trail conditions.
                         </p>
                         <div class="ask-team-link">
-                           <a
-                              class="open-contact"
-                              style="color: white"
-                              href="#contact"
-                           >
+                           <a class="text-link open-contact" href="#contact">
                               Ask the team
                               <span aria-hidden="true">→</span>
                            </a>
@@ -237,7 +244,7 @@
                   </div>
                </div>
 
-               <!-- trails gallery -->
+               <!-- Trails gallery: hidden links read by Lightbox3, opened by js/gallery/trails-gallery.js -->
                <div id="trails-gallery" hidden>
                   <a
                      href="assets/images/gallery/trail-map.svg"
@@ -273,12 +280,13 @@
             </div>
          </section>
 
+         <!-- ===== This month's offers: cards built by js/offer-cards/ ===== -->
          <section class="month-offer section" id="offers">
             <div class="container">
                <div class="month-offer-header grid">
-                  <h2>This month's offers</h2>
+                  <h2>This month’s offers</h2>
                   <p>Special prices on six bikes, while stock lasts</p>
-                  <div class="scroll-arrow-section">
+                  <div class="offer-arrows">
                      <button
                         class="slide-arrow slide-arrow-prev"
                         type="button"
@@ -315,12 +323,15 @@
                      </button>
                   </div>
                </div>
-               <div class="bikes-row"></div>
+               <div class="offer-row"></div>
+               <p class="offer-photo-note">
+                  Photos are for illustration. Colours may differ from the bikes
+                  in stock.
+               </p>
             </div>
          </section>
 
-         <!--  section with trail types -->
-
+         <!-- ===== Trails: photo and the graded trail list (built by js/trails/) ===== -->
          <section class="trails-section section" id="trails">
             <div class="container grid">
                <picture class="trail-rider-picture">
@@ -342,8 +353,7 @@
             </div>
          </section>
 
-         <!-- section with prices -->
-
+         <!-- ===== Hire and servicing prices: hire calculator (left), price tables (right) ===== -->
          <section class="prices-section section" id="hire">
             <div class="container grid">
                <div class="prices-header grid">
@@ -353,32 +363,32 @@
                      Every service is done in our own workshop.
                   </p>
                </div>
+
+               <!-- Hire calculator: buttons and price handled by js/hire/hire-form.js -->
                <div class="hire-form">
                   <div class="hire-form-container">
                      <h3>Plan your hire</h3>
-                     <div class="choose-bike-form">
+                     <div class="hire-choice-bike">
                         <h4>Bike</h4>
                         <button class="active">Adult hardtail MTB</button>
                         <button>Adult road bike</button>
                         <button>Junior hardtail</button>
                      </div>
-                     <div class="choose-time-form">
+                     <div class="hire-choice-time">
                         <h4>How long</h4>
-                        <div class="time-buttons">
+                        <div class="hire-time-toggle">
                            <button>4 hours</button>
                            <button class="active">Full day</button>
                         </div>
                      </div>
 
-                     <div class="chosen-bikeNtime">
-                        <div class="bikeNtime-container">
-                           <h4>Your price</h4>
-                           <h2>£30</h2>
-                           <p>
-                              Adult hardtail MTB for a full day. Collect from
-                              09:30, back by 5pm.
-                           </p>
-                        </div>
+                     <div class="hire-price">
+                        <h4>Your price</h4>
+                        <h2>£30</h2>
+                        <p>
+                           Adult hardtail MTB for a full day. Collect from 09:30,
+                           back by 5pm.
+                        </p>
                      </div>
                      <button class="button-main open-contact">
                         Reserve this bike
@@ -386,9 +396,11 @@
                      <p>Bring photo ID and a credit card for the deposit.</p>
                   </div>
                </div>
+
+               <!-- Price tables: hire, servicing, what every service includes -->
                <div class="price-list">
-                  <div class="bike-hire-container">
-                     <table class="hire-bikes-table">
+                  <div class="price-hire">
+                     <table class="price-table">
                         <tr>
                            <td><h3>Bike hire</h3></td>
                            <td>4 hours</td>
@@ -415,8 +427,8 @@
                         by an adult over 18.
                      </p>
                   </div>
-                  <div class="servicing-list" id="servicing">
-                     <table class="servicing-table">
+                  <div class="price-servicing" id="servicing">
+                     <table class="price-table">
                         <tr>
                            <td colspan="2"><h3>Servicing</h3></td>
                         </tr>
@@ -434,8 +446,8 @@
                         </tr>
                      </table>
                   </div>
-                  <div class="includes-list">
-                     <table class="includes-table">
+                  <div class="price-includes">
+                     <table class="price-includes-table">
                         <tr>
                            <th colspan="2">Every service includes</th>
                         </tr>
@@ -453,10 +465,7 @@
             </div>
          </section>
 
-         <!-- section with prices -->
-
-         <!-- section with visit card -->
-
+         <!-- ===== Visit the shop: photo with the address, hours and contact card ===== -->
          <section class="visit-section">
             <picture class="visit-picture">
                <source
@@ -485,6 +494,7 @@
                   <div class="visit-card">
                      <div class="visit-card-header">
                         <h3>Visit the shop</h3>
+                        <!-- Updated by js/open-time/open-time.js -->
                         <span class="open-now">Open now</span>
                      </div>
                      <p class="visit-address">
@@ -503,8 +513,8 @@
                      </table>
                      <div class="visit-contacts">
                         <a href="tel:+441999721724522">📞 01999721 724 522</a>
-                        <a href="mailto:hello@HighlandWheelhouse.co.uk">
-                           ✉️ hello@HighlandWheelhouse.co.uk
+                        <a href="mailto:hello@highlandwheelhouse.co.uk">
+                           ✉️ hello@highlandwheelhouse.co.uk
                         </a>
                      </div>
                      <a class="button-main open-contact" href="#contact">Contact us</a>
@@ -517,10 +527,9 @@
                </div>
             </div>
          </section>
-
-         <!-- section with visit card -->
       </main>
 
+      <!-- ===== Footer: address, hours, links, newsletter, email, privacy ===== -->
       <footer>
          <div class="footer-inner container">
             <div class="footer-top grid">
@@ -549,50 +558,84 @@
                      <li><a class="open-contact" href="#contact">Contact</a></li>
                   </ul>
                </nav>
-               <!-- TODO LINKS FOR SOCIAL MEDIA -->
-               <div class="footer-social">
-                  <a href="#">
-                     <img
-                        src="assets/icons/facebook.svg"
-                        alt="Facebook"
-                        width="20"
-                        height="20"
-                     />
-                  </a>
-                  <a href="#">
-                     <img
-                        src="assets/icons/instagram.svg"
-                        alt="Instagram"
-                        width="20"
-                        height="20"
-                     />
-                  </a>
-                  <a href="#">
-                     <img
-                        src="assets/icons/youtube.svg"
-                        alt="YouTube"
-                        width="20"
-                        height="20"
-                     />
-                  </a>
-               </div>
+               <!-- Social links were removed because they pointed to "#".
+                    Add them back here when the client sends real profile URLs. -->
             </div>
+
+            <!-- Newsletter: its own form, posts to Mailchimp (checked by js/newsletter/newsletter-form.js).
+                 Replace the action URL and the b_... field name with the ones from your Mailchimp embed code. -->
+            <section class="footer-newsletter grid" aria-labelledby="newsletter-title">
+               <div class="footer-newsletter-text">
+                  <h2 id="newsletter-title">Offers and events by email</h2>
+                  <p>
+                     Hear about new offers and events at the shop. You can
+                     unsubscribe at any time.
+                  </p>
+               </div>
+               <form
+                  class="newsletter-form"
+                  action="https://YOUR-ACCOUNT.us1.list-manage.com/subscribe/post?u=YOUR_U_ID&amp;id=YOUR_LIST_ID"
+                  method="post"
+                  target="_blank"
+                  rel="noopener"
+                  novalidate
+               >
+                  <label for="newsletter-email">Email address</label>
+                  <div class="newsletter-row">
+                     <input
+                        class="form-input"
+                        id="newsletter-email"
+                        type="email"
+                        name="EMAIL"
+                        autocomplete="email"
+                        required
+                        aria-describedby="newsletter-email-error"
+                     />
+                     <button class="button-main" type="submit">Sign up</button>
+                  </div>
+                  <span class="form-error" id="newsletter-email-error"></span>
+                  <label class="form-checkbox">
+                     <input
+                        type="checkbox"
+                        name="consent"
+                        required
+                        aria-describedby="newsletter-consent-error"
+                     />
+                     <span>
+                        I agree to get emails about offers and events from
+                        Highland Wheelhouse. Read our
+                        <a href="privacy.html">privacy policy</a>.
+                     </span>
+                  </label>
+                  <span class="form-error" id="newsletter-consent-error"></span>
+                  <!-- Bot trap from Mailchimp: people never see or fill this field -->
+                  <div class="visually-hidden" aria-hidden="true">
+                     <input
+                        type="text"
+                        name="b_YOUR_U_ID_YOUR_LIST_ID"
+                        tabindex="-1"
+                        value=""
+                     />
+                  </div>
+                  <p class="newsletter-status" role="status"></p>
+               </form>
+            </section>
+
             <div class="footer-email">
                <p>Questions about a bike, a trail or a booking?</p>
-               <a href="mailto:hello@HighlandWheelhouse.co.uk"
-                  >hello@<br />HighlandWheelhouse.co.uk</a
+               <a href="mailto:hello@highlandwheelhouse.co.uk"
+                  >hello@<br />highlandwheelhouse.co.uk</a
                >
             </div>
             <div class="footer-bottom">
                <p>© 2026 Highland Wheelhouse</p>
-               <a href="#">Privacy policy</a>
+               <a href="privacy.html">Privacy policy</a>
                <p>Fort Coe, Scottish Highlands</p>
             </div>
          </div>
       </footer>
 
-      <!-- contact us modal -->
-
+      <!-- ===== Contact dialog: opened by any .open-contact link (js/contact/contact-modal.js) ===== -->
       <dialog class="contact-modal" id="contact">
          <form class="contact-form" method="dialog" novalidate>
             <div class="contact-header">
@@ -607,37 +650,45 @@
             </div>
             <label>
                Name
-               <input type="text" name="name" placeholder="Your name" required />
-               <span class="error"></span>
+               <input
+                  class="form-input"
+                  type="text"
+                  name="name"
+                  placeholder="Your name"
+                  required
+               />
+               <span class="form-error"></span>
             </label>
             <label>
                Phone number
-               <input type="tel" name="phone" placeholder="Your phone number" />
-               <span class="error"></span>
+               <input
+                  class="form-input"
+                  type="tel"
+                  name="phone"
+                  placeholder="Your phone number"
+               />
+               <span class="form-error"></span>
             </label>
             <label>
                Email
                <input
+                  class="form-input"
                   type="email"
                   name="email"
                   placeholder="Your email address"
                   required
                />
-               <span class="error"></span>
+               <span class="form-error"></span>
             </label>
             <label>
                Message
                <textarea
+                  class="form-input"
                   name="message"
                   placeholder="How can we help?"
                   required
                ></textarea>
-               <span class="error"></span>
-            </label>
-            <label class="contact-checkbox">
-               <input type="checkbox" name="news" />
-               Email me Highland Wheelhouse offers and events. You can
-               unsubscribe at any time.
+               <span class="form-error"></span>
             </label>
             <button class="button-main" type="submit">Send message</button>
          </form>
