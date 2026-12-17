@@ -19,6 +19,7 @@
    right: 0;
    z-index: 10;
    color: var(--color-white);
+   --color-focus: var(--color-white);
 }
 
 .header-logo img {

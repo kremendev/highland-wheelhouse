@@ -30,6 +30,9 @@
       <script src="js/gallery/trails-gallery.js" defer></script>
    </head>
    <body>
+      <!-- Skip link: the first Tab stop, jumps past the header to the page content -->
+      <a class="skip-link" href="#main">Skip to main content</a>
+
       <!-- ===== Header: logo, main navigation, contact button (sits on the hero photo) ===== -->
       <header class="header-on-photo">
          <div class="header-inner container">
@@ -54,7 +57,7 @@
          </div>
       </header>
 
-      <main>
+      <main id="main">
          <!-- ===== Hero: full-width photo, title, main actions, today's hours and phone ===== -->
          <section class="hero">
             <picture class="hero-media">
@@ -119,11 +122,33 @@
                   </p>
                </div>
                <div class="bento grid">
-                  <!-- TODO SOURCE AND MEDIA FOR PICTURES -->
+                  <!-- Tile photos: AVIF with a WebP fallback. Phones (up to 768px) get the
+                       smaller phone file where one exists. The servicing tile has none on
+                       purpose: its phone crop is portrait and the phone tile is landscape. -->
                   <!-- Tile: bike hire (link to the prices section) -->
                   <a class="bento-hire" href="#hire">
                      <div class="picture-container">
                         <picture>
+                           <source
+                              media="(max-width: 768px)"
+                              srcset="
+                                 assets/images/phone/bike-hire-riders-700w.avif
+                              "
+                              type="image/avif"
+                           />
+                           <source
+                              media="(max-width: 768px)"
+                              srcset="
+                                 assets/images/phone/bike-hire-riders-700w.webp
+                              "
+                              type="image/webp"
+                           />
+                           <source
+                              srcset="
+                                 assets/images/desktop/bike-hire-riders-1400w.avif
+                              "
+                              type="image/avif"
+                           />
                            <img
                               src="assets/images/desktop/bike-hire-riders-1400w.webp"
                               alt="Two riders on a hillside trail"
@@ -149,8 +174,14 @@
                   <div class="bento-servicing">
                      <div class="picture-container">
                         <picture>
+                           <source
+                              srcset="
+                                 assets/images/desktop/servicing-cassette-640w.avif
+                              "
+                              type="image/avif"
+                           />
                            <img
-                              src="assets/images/desktop/servicing-cassette-640w.avif"
+                              src="assets/images/desktop/servicing-cassette-640w.webp"
                               alt="Close-up of a bike cassette and gears"
                               width="640"
                               height="426"
@@ -168,8 +199,28 @@
                   <div class="bento-new-bikes">
                      <div class="picture-container">
                         <picture>
+                           <source
+                              media="(max-width: 768px)"
+                              srcset="
+                                 assets/images/phone/offer-whyte-ridgeway-500w.avif
+                              "
+                              type="image/avif"
+                           />
+                           <source
+                              media="(max-width: 768px)"
+                              srcset="
+                                 assets/images/phone/offer-whyte-ridgeway-500w.webp
+                              "
+                              type="image/webp"
+                           />
+                           <source
+                              srcset="
+                                 assets/images/desktop/offer-whyte-ridgeway-800w.avif
+                              "
+                              type="image/avif"
+                           />
                            <img
-                              src="assets/images/desktop/offer-whyte-ridgeway-800w.avif"
+                              src="assets/images/desktop/offer-whyte-ridgeway-800w.webp"
                               alt="Ridgeway hybrid bike"
                               width="800"
                               height="580"
@@ -186,8 +237,14 @@
                   <a class="bento-trails open-gallery" href="#trails-gallery">
                      <div class="picture-container">
                         <picture>
+                           <source
+                              srcset="
+                                 assets/images/desktop/trails-sunset-ridge-602w.avif
+                              "
+                              type="image/avif"
+                           />
                            <img
-                              src="assets/images/desktop/trails-sunset-ridge-602w.avif"
+                              src="assets/images/desktop/trails-sunset-ridge-602w.webp"
                               alt="A rider on a ridge trail at sunset"
                               width="602"
                               height="385"
@@ -210,8 +267,14 @@
                   <div class="bento-free-ride">
                      <div class="picture-container">
                         <picture>
+                           <source
+                              srcset="
+                                 assets/images/desktop/free-ride-jump-602w.avif
+                              "
+                              type="image/avif"
+                           />
                            <img
-                              src="assets/images/desktop/free-ride-jump-602w.avif"
+                              src="assets/images/desktop/free-ride-jump-602w.webp"
                               alt="A rider in the air on a free-ride jump"
                               width="602"
                               height="339"
@@ -368,21 +431,35 @@
                <div class="hire-form">
                   <div class="hire-form-container">
                      <h3>Plan your hire</h3>
-                     <div class="hire-choice-bike">
-                        <h4>Bike</h4>
-                        <button class="active">Adult hardtail MTB</button>
-                        <button>Adult road bike</button>
-                        <button>Junior hardtail</button>
+                     <!-- aria-pressed tells screen readers which button is chosen; the script keeps it in step with .active -->
+                     <div
+                        class="hire-choice-bike"
+                        role="group"
+                        aria-labelledby="hire-bike-label"
+                     >
+                        <h4 id="hire-bike-label">Bike</h4>
+                        <button class="active" aria-pressed="true">
+                           Adult hardtail MTB
+                        </button>
+                        <button aria-pressed="false">Adult road bike</button>
+                        <button aria-pressed="false">Junior hardtail</button>
                      </div>
                      <div class="hire-choice-time">
-                        <h4>How long</h4>
-                        <div class="hire-time-toggle">
-                           <button>4 hours</button>
-                           <button class="active">Full day</button>
+                        <h4 id="hire-time-label">How long</h4>
+                        <div
+                           class="hire-time-toggle"
+                           role="group"
+                           aria-labelledby="hire-time-label"
+                        >
+                           <button aria-pressed="false">4 hours</button>
+                           <button class="active" aria-pressed="true">
+                              Full day
+                           </button>
                         </div>
                      </div>
 
-                     <div class="hire-price">
+                     <!-- aria-live: screen readers read out the new price when it changes -->
+                     <div class="hire-price" aria-live="polite">
                         <h4>Your price</h4>
                         <h2>£30</h2>
                         <p>
@@ -401,26 +478,33 @@
                <div class="price-list">
                   <div class="price-hire">
                      <table class="price-table">
-                        <tr>
-                           <td><h3>Bike hire</h3></td>
-                           <td>4 hours</td>
-                           <td>Full day</td>
-                        </tr>
-                        <tr>
-                           <td>Adult hardtail MTB</td>
-                           <td>£20</td>
-                           <td>£30</td>
-                        </tr>
-                        <tr>
-                           <td>Adult road bike</td>
-                           <td>£18</td>
-                           <td>£25</td>
-                        </tr>
-                        <tr>
-                           <td>Junior hardtail</td>
-                           <td>£18</td>
-                           <td>£25</td>
-                        </tr>
+                        <caption>
+                           <h3>Bike hire</h3>
+                        </caption>
+                        <thead>
+                           <tr>
+                              <td></td>
+                              <th scope="col">4 hours</th>
+                              <th scope="col">Full day</th>
+                           </tr>
+                        </thead>
+                        <tbody>
+                           <tr>
+                              <th scope="row">Adult hardtail MTB</th>
+                              <td>£20</td>
+                              <td>£30</td>
+                           </tr>
+                           <tr>
+                              <th scope="row">Adult road bike</th>
+                              <td>£18</td>
+                              <td>£25</td>
+                           </tr>
+                           <tr>
+                              <th scope="row">Junior hardtail</th>
+                              <td>£18</td>
+                              <td>£25</td>
+                           </tr>
+                        </tbody>
                      </table>
                      <p>
                         All hire bikes back by 5pm. Under 16s must be supervised
@@ -429,37 +513,34 @@
                   </div>
                   <div class="price-servicing" id="servicing">
                      <table class="price-table">
-                        <tr>
-                           <td colspan="2"><h3>Servicing</h3></td>
-                        </tr>
-                        <tr>
-                           <td>Gear service</td>
-                           <td>£35</td>
-                        </tr>
-                        <tr>
-                           <td>Brake service</td>
-                           <td>£30</td>
-                        </tr>
-                        <tr>
-                           <td>Wheel service</td>
-                           <td>£30</td>
-                        </tr>
+                        <caption>
+                           <h3>Servicing</h3>
+                        </caption>
+                        <tbody>
+                           <tr>
+                              <th scope="row">Gear service</th>
+                              <td>£35</td>
+                           </tr>
+                           <tr>
+                              <th scope="row">Brake service</th>
+                              <td>£30</td>
+                           </tr>
+                           <tr>
+                              <th scope="row">Wheel service</th>
+                              <td>£30</td>
+                           </tr>
+                        </tbody>
                      </table>
                   </div>
+                  <!-- A list, not a table: these are four points, with no rows or columns to compare -->
                   <div class="price-includes">
-                     <table class="price-includes-table">
-                        <tr>
-                           <th colspan="2">Every service includes</th>
-                        </tr>
-                        <tr>
-                           <td>A free bike health check</td>
-                           <td>Work built around your bike</td>
-                        </tr>
-                        <tr>
-                           <td>Free aftercare advice</td>
-                           <td>Affordable, fixed prices</td>
-                        </tr>
-                     </table>
+                     <p class="price-includes-title">Every service includes</p>
+                     <ul class="price-includes-list">
+                        <li>A free bike health check</li>
+                        <li>Work built around your bike</li>
+                        <li>Free aftercare advice</li>
+                        <li>Affordable, fixed prices</li>
+                     </ul>
                   </div>
                </div>
             </div>
@@ -503,11 +584,11 @@
                      </p>
                      <table class="open-times">
                         <tr class="today">
-                           <td>Monday to Friday</td>
+                           <th scope="row">Monday to Friday</th>
                            <td>09:30 – 18:00</td>
                         </tr>
                         <tr>
-                           <td>Saturday and Sunday</td>
+                           <th scope="row">Saturday and Sunday</th>
                            <td>09:00 – 18:00</td>
                         </tr>
                      </table>
@@ -692,6 +773,8 @@
             </label>
             <button class="button-main" type="submit">Send message</button>
          </form>
+         <!-- Result after a valid form, read out by screen readers (js/contact/contact-modal.js) -->
+         <p class="contact-status" role="status"></p>
       </dialog>
    </body>
 </html>

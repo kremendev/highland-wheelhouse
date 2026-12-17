@@ -38,6 +38,14 @@
    font-size: 15px;
 }
 
+/* Result under the form; empty, so it takes no space, until the form is sent */
+.contact-status:not(:empty) {
+   margin-top: 20px;
+   padding: 16px 24px;
+   border-radius: var(--radius);
+   background-color: var(--color-white);
+}
+
 /* Message box: taller, with a card radius instead of a pill */
 .contact-form textarea {
    height: 120px;

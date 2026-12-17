@@ -10,6 +10,7 @@
    height: 100vh;
    min-height: 640px;
    color: var(--color-white);
+   --color-focus: var(--color-white);
 }
 
 .not-found-picture,

@@ -1,0 +1,23 @@
+/* ==========================================================================
+   skip-link.css: the "Skip to main content" link, the first Tab stop on
+   every page. It waits above the top of the screen and slides into the
+   top-left corner when it gets keyboard focus.
+   ========================================================================== */
+
+.skip-link {
+   position: absolute;
+   top: 12px;
+   left: 12px;
+   z-index: 100;
+   padding: 12px 20px;
+   border-radius: var(--radius);
+   background-color: var(--color-near-black);
+   color: var(--color-white);
+   font-weight: 600;
+   transform: translateY(-200%);
+   --color-focus: var(--color-white);
+}
+
+.skip-link:focus {
+   transform: none;
+}

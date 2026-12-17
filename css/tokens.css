@@ -49,7 +49,7 @@
 
 :root {
    /* Colours: brand and interface */
-   --color-orange: #d98326;
+   --color-orange: #d48424;
    --color-orange-hover: #c27820;
    --color-green: #2e574b;
    --color-deep-green: #18261f;
@@ -57,9 +57,10 @@
    --color-soft-on-dark: #b4c0ba;
    --color-near-black: #1f1f1f;
    --color-text-muted: rgb(31 31 31 / 0.75);
-   --color-cream: #f6f3ef;
+   /* Keyboard focus ring: dark on light backgrounds, white on dark ones */
+   --color-focus: var(--color-near-black);
+   --color-cream: #f6f3f0;
    --color-white: #ffffff;
-   --color-black: #000000;
 
    /* Colours: trail grades */
    --color-grade-green: #3fa35a;

@@ -50,11 +50,18 @@
    background-color: var(--color-white);
 }
 
+/* Day (th) and hours (td); the day keeps the row's weight, so today stays bold */
+.open-times th,
 .open-times td {
    padding: 4px 0;
 }
 
-.open-times td + td {
+.open-times th {
+   text-align: left;
+   font-weight: inherit;
+}
+
+.open-times th + td {
    text-align: right;
 }
 

@@ -37,14 +37,18 @@ function updatePrice() {
 }
 
 /**
- * Marks the clicked button as selected within its group, then updates
- * the price.
+ * Marks the clicked button as selected within its group (.active for the
+ * look, aria-pressed for screen readers), then updates the price.
  * @param {NodeListOf<HTMLButtonElement>} buttons - the group
  * @param {HTMLButtonElement} clickedButton - the button that was clicked
  */
 function selectButton(buttons, clickedButton) {
-   buttons.forEach((button) => button.classList.remove('active'));
+   buttons.forEach((button) => {
+      button.classList.remove('active');
+      button.setAttribute('aria-pressed', 'false');
+   });
    clickedButton.classList.add('active');
+   clickedButton.setAttribute('aria-pressed', 'true');
    updatePrice();
 }
 

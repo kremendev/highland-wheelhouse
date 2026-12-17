@@ -46,6 +46,7 @@ footer {
    padding: 72px 0 40px;
    background-color: var(--color-deep-green);
    color: var(--color-white);
+   --color-focus: var(--color-white);
 }
 
 /* Footer navigation: its own grid column, links stacked in a column */
@@ -96,6 +97,14 @@ a {
 nav a:hover {
    text-decoration: underline;
    text-underline-offset: 6px;
+}
+
+/* Keyboard focus: a 3px ring on every link, button and form field.
+   :focus-visible shows it for keyboard users, not on a mouse click.
+   The colour is --color-focus, which dark sections switch to white. */
+:focus-visible {
+   outline: 3px solid var(--color-focus);
+   outline-offset: 3px;
 }
 
 /* ---------- 5. Images and form controls ---------- */

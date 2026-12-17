@@ -178,7 +178,7 @@
    }
 
    .open-now,
-   .open-times td + td {
+   .open-times th + td {
       white-space: nowrap;
    }
 

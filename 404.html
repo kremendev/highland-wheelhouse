@@ -8,20 +8,36 @@
          name="description"
          content="This page doesn’t exist. Go back to Highland Wheelhouse for bike hire, sales, servicing and graded trails in Wilderness Forest, Scottish Highlands."
       />
-      <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+      <!--
+         GitHub Pages serves this page for every missing address, including nested
+         ones such as /highland-wheelhouse/trails/green, so every path here starts
+         from the site root. Relative paths would break there. (Opened straight
+         from the disk, without a server, this page shows unstyled.)
+      -->
+      <link
+         rel="icon"
+         href="/highland-wheelhouse/assets/icons/favicon.svg"
+         type="image/svg+xml"
+      />
 
       <!-- CSS: shared styles, page styles, then media queries last -->
-      <link rel="stylesheet" href="css/main.css" />
-      <link rel="stylesheet" href="css/pages/not-found.css" />
-      <link rel="stylesheet" href="css/media.css" />
+      <link rel="stylesheet" href="/highland-wheelhouse/css/main.css" />
+      <link
+         rel="stylesheet"
+         href="/highland-wheelhouse/css/pages/not-found.css"
+      />
+      <link rel="stylesheet" href="/highland-wheelhouse/css/media.css" />
    </head>
    <body>
+      <!-- Skip link: the first Tab stop, jumps past the header to the page content -->
+      <a class="skip-link" href="#main">Skip to main content</a>
+
       <!-- ===== Header: same links as the home page, pointing back to it ===== -->
       <header class="header-on-photo">
          <div class="header-inner container">
             <div class="header-logo">
                <img
-                  src="assets/images/desktop/logo-white-398w.avif"
+                  src="/highland-wheelhouse/assets/images/desktop/logo-white-398w.avif"
                   alt="Highland Wheelhouse logo"
                   width="398"
                   height="112"
@@ -29,22 +45,38 @@
             </div>
             <nav aria-label="Main">
                <ul>
-                  <li><a href="index.html">Home</a></li>
-                  <li><a href="index.html#offers">Bikes</a></li>
-                  <li><a href="index.html#trails">Trails</a></li>
-                  <li><a href="index.html#servicing">Bike Servicing</a></li>
-                  <li><a href="index.html#hire">Bike Hire</a></li>
+                  <li><a href="/highland-wheelhouse/index.html">Home</a></li>
+                  <li>
+                     <a href="/highland-wheelhouse/index.html#offers">Bikes</a>
+                  </li>
+                  <li>
+                     <a href="/highland-wheelhouse/index.html#trails">Trails</a>
+                  </li>
+                  <li>
+                     <a href="/highland-wheelhouse/index.html#servicing"
+                        >Bike Servicing</a
+                     >
+                  </li>
+                  <li>
+                     <a href="/highland-wheelhouse/index.html#hire"
+                        >Bike Hire</a
+                     >
+                  </li>
                </ul>
             </nav>
-            <a class="button-on-photo" href="index.html#contact">Contact us</a>
+            <a
+               class="button-on-photo"
+               href="/highland-wheelhouse/index.html#contact"
+               >Contact us</a
+            >
          </div>
       </header>
 
       <!-- ===== Message on a full-screen photo, with two ways back ===== -->
-      <main class="not-found">
+      <main class="not-found" id="main">
          <picture class="not-found-picture">
             <img
-               src="assets/images/gallery/trail-black-1536w.avif"
+               src="/highland-wheelhouse/assets/images/gallery/trail-black-1536w.avif"
                alt="A rider on a rocky ridge at sunset"
                width="1536"
                height="1024"
@@ -59,8 +91,13 @@
                   is wrong.
                </p>
                <div class="not-found-actions">
-                  <a class="button-main" href="index.html">Back to the shop</a>
-                  <a class="button-on-photo" href="index.html#trails">
+                  <a class="button-main" href="/highland-wheelhouse/index.html"
+                     >Back to the shop</a
+                  >
+                  <a
+                     class="button-on-photo"
+                     href="/highland-wheelhouse/index.html#trails"
+                  >
                      See the trails
                   </a>
                </div>

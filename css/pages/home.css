@@ -48,6 +48,7 @@
 .hero {
    height: 880px;
    color: var(--color-white);
+   --color-focus: var(--color-white);
 }
 
 .hero-media img {
@@ -191,6 +192,7 @@
    grid-column: 6 / 13;
    grid-row: 3;
    background-color: var(--color-green);
+   --color-focus: var(--color-white);
 }
 
 /* Dark gradient over each photo so the white text stays readable */
@@ -300,12 +302,16 @@
    gap: 12px;
 }
 
-/* Cards scroll sideways and snap to the start of each card */
+/* Cards scroll sideways and snap to the start of each card. A scroll box
+   cuts off whatever is outside it, so 6px of padding leaves room for the
+   focus ring; the negative margins give it back, so the cards don't move. */
 .offer-row {
    display: flex;
    gap: 24px;
-   margin-top: 64px;
+   margin: 58px -6px -6px;
+   padding: 6px;
    overflow-x: auto;
+   scroll-padding-inline: 6px;
    scroll-snap-type: x mandatory;
    scrollbar-width: none;
 }
@@ -331,6 +337,7 @@
 
 .trails-section {
    background-color: var(--color-deep-green-raised);
+   --color-focus: var(--color-white);
 }
 
 .trails-section .container {
